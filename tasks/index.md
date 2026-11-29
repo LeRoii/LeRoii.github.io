@@ -29,4 +29,10 @@ description: 电子创新工作室的周任务、成果清单与验收要求
     <p>在浏览器中用 Arduino Uno 仿真按键、LED、外部中断和 PWM，并通过逻辑分析仪观察波形。附有放大接线截图与自验收要求。</p>
     <a class="button-primary" href="{{ '/tasks/wokwi-gpio-interrupt-pwm-week3/' | relative_url }}">查看任务书 <span aria-hidden="true">→</span></a>
   </article>
+  <article class="task-card">
+    <div class="task-card__meta">模拟量采集 · 1 周 · 必做</div>
+    <h2>Wokwi 模拟量采集、串口记录与 PWM 控制一周任务书</h2>
+    <p>用电位器练习 A0 模拟量采集、定时串口记录和 D9 LED 亮度控制，完成五点数据表与现场验收。</p>
+    <a class="button-primary" href="{{ '/tasks/wokwi-adc-pwm-week4/' | relative_url }}">查看任务书 <span aria-hidden="true">→</span></a>
+  </article>
 </div>

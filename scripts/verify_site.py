@@ -32,6 +32,7 @@ required_files = [
     "tasks/ubuntu-opencv-week1.md",
     "tasks/ubuntu-python-opencv-week2.md",
     "tasks/wokwi-gpio-interrupt-pwm-week3.md",
+    "tasks/wokwi-adc-pwm-week4.md",
     "_layouts/default.html",
     "_layouts/home.html",
     "_layouts/archive.html",
@@ -59,6 +60,7 @@ routes = {
     "tasks/ubuntu-opencv-week1.md": "/tasks/ubuntu-opencv-week1/",
     "tasks/ubuntu-python-opencv-week2.md": "/tasks/ubuntu-python-opencv-week2/",
     "tasks/wokwi-gpio-interrupt-pwm-week3.md": "/tasks/wokwi-gpio-interrupt-pwm-week3/",
+    "tasks/wokwi-adc-pwm-week4.md": "/tasks/wokwi-adc-pwm-week4/",
 }
 for filename, route in routes.items():
     path = ROOT / filename
@@ -178,6 +180,7 @@ if week2_concepts.is_file():
 
 for page in [
     "tasks/wokwi-gpio-interrupt-pwm-week3.md",
+    "tasks/wokwi-adc-pwm-week4.md",
     "workshop/wokwi-gpio-interrupt-pwm-concepts.md",
     "workshop/wokwi-browser-demo.md",
 ]:
@@ -192,6 +195,7 @@ for index_file, route in [
     ("workshop/index.md", "/workshop/python-opencv-devtools-concepts/"),
     ("_layouts/home.html", "/workshop/python-opencv-devtools-concepts/"),
     ("tasks/index.md", "/tasks/wokwi-gpio-interrupt-pwm-week3/"),
+    ("tasks/index.md", "/tasks/wokwi-adc-pwm-week4/"),
     ("workshop/index.md", "/workshop/wokwi-gpio-interrupt-pwm-concepts/"),
     ("_layouts/home.html", "/workshop/wokwi-gpio-interrupt-pwm-concepts/"),
 ]:
