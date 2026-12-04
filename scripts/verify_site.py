@@ -33,6 +33,9 @@ required_files = [
     "tasks/ubuntu-python-opencv-week2.md",
     "tasks/wokwi-gpio-interrupt-pwm-week3.md",
     "tasks/wokwi-adc-pwm-week4.md",
+    "raspberry-pi/index.md",
+    "raspberry-pi/200.md",
+    "raspberry-pi/201.md",
     "_layouts/default.html",
     "_layouts/home.html",
     "_layouts/archive.html",
@@ -61,6 +64,9 @@ routes = {
     "tasks/ubuntu-python-opencv-week2.md": "/tasks/ubuntu-python-opencv-week2/",
     "tasks/wokwi-gpio-interrupt-pwm-week3.md": "/tasks/wokwi-gpio-interrupt-pwm-week3/",
     "tasks/wokwi-adc-pwm-week4.md": "/tasks/wokwi-adc-pwm-week4/",
+    "raspberry-pi/index.md": "/raspberry-pi/",
+    "raspberry-pi/200.md": "/raspberry-pi/200/",
+    "raspberry-pi/201.md": "/raspberry-pi/201/",
 }
 for filename, route in routes.items():
     path = ROOT / filename
@@ -144,6 +150,7 @@ if header.is_file():
     for label, route in [
         ("电子创新工作室资料", "/workshop/"),
         ("任务分配", "/tasks/"),
+        ("树莓派", "/raspberry-pi/"),
         ("过往资料", "/archive/"),
         ("关于", "/about/"),
     ]:
@@ -198,9 +205,21 @@ for index_file, route in [
     ("tasks/index.md", "/tasks/wokwi-adc-pwm-week4/"),
     ("workshop/index.md", "/workshop/wokwi-gpio-interrupt-pwm-concepts/"),
     ("_layouts/home.html", "/workshop/wokwi-gpio-interrupt-pwm-concepts/"),
+    ("raspberry-pi/index.md", "/raspberry-pi/200/"),
+    ("raspberry-pi/index.md", "/raspberry-pi/201/"),
 ]:
     if route not in (ROOT / index_file).read_text(encoding="utf-8"):
         errors.append(f"new content missing from {index_file}: {route}")
+
+for board in ("200", "201"):
+    page = require_file(f"raspberry-pi/{board}.md")
+    if page.is_file():
+        page_text = page.read_text(encoding="utf-8")
+        for label in ("热点密码", "树莓派系统及 SSH 密码", "VNC 远程桌面密码"):
+            if f"| {label} | 向项目组教师领取 |" not in page_text:
+                errors.append(f"raspberry-pi/{board}.md needs a private-credential placeholder for {label}")
+        if "公开阅读版" not in page_text:
+            errors.append(f"raspberry-pi/{board}.md needs a public-copy notice")
 
 css = require_file("assets/css/style.scss")
 if css.is_file():

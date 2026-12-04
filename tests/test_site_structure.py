@@ -20,6 +20,7 @@ class SiteStructureTests(unittest.TestCase):
         for label, href in [
             ("电子创新工作室资料", "/workshop/"),
             ("任务分配", "/tasks/"),
+            ("树莓派", "/raspberry-pi/"),
             ("过往资料", "/archive/"),
             ("关于", "/about/"),
         ]:
@@ -33,6 +34,9 @@ class SiteStructureTests(unittest.TestCase):
             "about.markdown": "/about/",
             "tasks/index.md": "/tasks/",
             "tasks/ubuntu-opencv-week1.md": "/tasks/ubuntu-opencv-week1/",
+            "raspberry-pi/index.md": "/raspberry-pi/",
+            "raspberry-pi/200.md": "/raspberry-pi/200/",
+            "raspberry-pi/201.md": "/raspberry-pi/201/",
         }
         for filename, permalink in pages.items():
             text = (ROOT / filename).read_text(encoding="utf-8")
