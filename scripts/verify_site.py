@@ -24,6 +24,7 @@ required_files = [
     "workshop/index.md",
     "workshop/electronics-foundations.md",
     "workshop/common-interface-foundations.md",
+    "workshop/linux-basics-commands.md",
     "workshop/ubuntu-opencv-concepts.md",
     "workshop/python-opencv-devtools-concepts.md",
     "workshop/wokwi-gpio-interrupt-pwm-concepts.md",
@@ -55,6 +56,7 @@ routes = {
     "workshop/index.md": "/workshop/",
     "workshop/electronics-foundations.md": "/workshop/electronics-foundations/",
     "workshop/common-interface-foundations.md": "/workshop/common-interface-foundations/",
+    "workshop/linux-basics-commands.md": "/workshop/linux-basics-commands/",
     "workshop/ubuntu-opencv-concepts.md": "/workshop/ubuntu-opencv-concepts/",
     "workshop/python-opencv-devtools-concepts.md": "/workshop/python-opencv-devtools-concepts/",
     "workshop/wokwi-gpio-interrupt-pwm-concepts.md": "/workshop/wokwi-gpio-interrupt-pwm-concepts/",
@@ -198,6 +200,8 @@ for page in [
         require_file(reference.lstrip("/"))
 
 for index_file, route in [
+    ("workshop/index.md", "/workshop/linux-basics-commands/"),
+    ("_layouts/home.html", "/workshop/linux-basics-commands/"),
     ("tasks/index.md", "/tasks/ubuntu-python-opencv-week2/"),
     ("workshop/index.md", "/workshop/python-opencv-devtools-concepts/"),
     ("_layouts/home.html", "/workshop/python-opencv-devtools-concepts/"),
